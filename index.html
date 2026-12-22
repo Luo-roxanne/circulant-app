@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
+<html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>循環 / 負循環矩陣 病態化實驗室</title>
 <style>
@@ -8,109 +7,109 @@
   --green:#cdeac2;--greeni:#1f7a2e;--red:#f3bfbd;--redi:#b02a25;--accent:#15406b;}
  *{box-sizing:border-box}
  body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
- header{background:linear-gradient(135deg,#15406b,#2a6ab0);color:#fff;padding:16px 20px}
- header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:13px;opacity:.92}
- .wrap{max-width:1120px;margin:0 auto;padding:14px}
- .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:13px}
- .card h2{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:7px}
- .tabs{display:flex;gap:8px;margin-bottom:12px}
- .tab{flex:1;padding:11px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:15px;font-weight:700;text-align:center;color:var(--muted)}
- .tab.on{border-color:var(--accent);color:var(--accent);background:#eef4fb}
- .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
- .ctrl{flex:1;min-width:250px}
- label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
- input[type=range]{width:100%}
- .val{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;color:var(--accent)}
- .bits button,.res button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;font-size:13px;margin-right:5px}
- .bits button.on,.res button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
- .btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:14px}
+ header{background:linear-gradient(135deg,#15406b,#2a6ab0);color:#fff;padding:14px 20px}
+ header h1{margin:0;font-size:19px}header p{margin:4px 0 0;font-size:13px;opacity:.92}
+ .wrap{max-width:1120px;margin:0 auto;padding:13px}
+ .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+ .card h2{margin:0 0 10px;font-size:16px}
+ .ctrlbar{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center}
+ .grp{display:flex;align-items:center;gap:6px}
+ .glab{font-size:12px;color:var(--muted);font-weight:700}
+ .seg,.bits button,.res button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:6px 11px;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--muted);margin:0}
+ .seg.on,.bits button.on,.res button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+ .bits button,.res button{font-weight:600}
+ .btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 13px;cursor:pointer;font-size:13.5px;font-weight:700}
+ .btn.demo{background:#0a7d4b}
+ #origCanvas{width:52px;height:52px;border:1px solid var(--line);border-radius:7px;vertical-align:middle}
+ /* slider box */
+ .sliderbox{position:sticky;top:0;z-index:6;background:#eef4fb;border:1px solid #cfe0f1}
+ .srow{position:relative;height:30px;margin:7px 0 5px}
+ .srow canvas{position:absolute;left:0;top:0;width:100%;height:30px;border-radius:7px;border:1px solid var(--line)}
+ .srow input[type=range]{position:absolute;left:0;top:0;width:100%;height:30px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;z-index:2}
+ .srow input[type=range]::-webkit-slider-runnable-track{height:30px;background:transparent}
+ .srow input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:36px;margin-top:-3px;background:#111;border:2px solid #fff;border-radius:3px;cursor:pointer;box-shadow:0 0 3px rgba(0,0,0,.45)}
+ .srow input[type=range]::-moz-range-track{height:30px;background:transparent}
+ .srow input[type=range]::-moz-range-thumb{width:8px;height:36px;background:#111;border:2px solid #fff;border-radius:3px;cursor:pointer}
+ .val{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;color:var(--accent)}
  .panels{display:flex;gap:16px;flex-wrap:wrap}.panel{flex:1;min-width:300px}
  .panel h3{margin:0 0 8px;font-size:15px;text-align:center}
  canvas.img{width:100%;max-width:340px;display:block;margin:0 auto;border:1px solid var(--line);border-radius:8px;background:#000}
+ .subimgs{display:flex;gap:10px;justify-content:center}
+ .subimgs figure{margin:0;flex:1;max-width:168px}
+ .subimgs figcaption{font-size:11px;color:var(--muted);text-align:center;margin-bottom:3px;font-weight:600}
+ canvas.simg{width:100%;display:block;border:1px solid var(--line);border-radius:6px;background:#000}
  .status{margin-top:9px;border-radius:10px;padding:9px 11px;text-align:center;font-weight:800}
  .status.ok{background:var(--green);color:var(--greeni)}.status.bad{background:var(--red);color:var(--redi)}
  .status .n{font-size:12px;font-weight:600;display:block;margin-top:3px;color:#333}
- .orig canvas{width:92px;height:92px;max-width:92px;border:1px solid var(--line);border-radius:8px}
- .orig{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
  .hint{font-size:12px;color:var(--muted)}
- .fbox{background:#f0f5fb;border:1px solid #d6e4f3;border-radius:9px;padding:9px 12px;margin-bottom:10px;font-size:14px}
+ .fbox{background:#f0f5fb;border:1px solid #d6e4f3;border-radius:9px;padding:9px 12px;margin-bottom:9px;font-size:14px}
  .fbox code{background:#fff;border:1px solid #d6e4f3;padding:1px 6px;border-radius:5px;font-size:13px}
- .predrow{display:flex;align-items:center;gap:12px;margin:8px 0;flex-wrap:wrap}
- .predrow .lab{width:92px;font-weight:700;font-size:14px}
- .bar{position:relative;flex:1;min-width:220px}
- .bar canvas{width:100%;height:24px;display:block;border-radius:6px;border:1px solid var(--line)}
- .bar .scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:2px}
- .verdict{font-size:13px;font-weight:700;min-width:160px;padding:5px 11px;border-radius:8px;display:inline-block}
- .verdict.ok{background:var(--green);color:var(--greeni)}
- .verdict.bad{background:var(--red);color:var(--redi)}
- .verdict.mix{background:#fdeeb3;color:#9a6b00}
- .ub{font-size:13px;color:var(--ink);margin-top:4px}
+ .verdict{font-size:13px;font-weight:700;padding:5px 11px;border-radius:8px;display:inline-block;margin:3px 0}
+ .verdict.ok{background:var(--green);color:var(--greeni)}.verdict.bad{background:var(--red);color:var(--redi)}.verdict.mix{background:#fdeeb3;color:#9a6b00}
+ .ub{font-size:13px;margin:4px 0 8px}
  .matchbadge{display:inline-block;background:#e6f4ea;color:#1f7a2e;border:1px solid #bfe3c9;border-radius:20px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:6px}
- details{margin-top:6px}summary{cursor:pointer;color:var(--accent);font-size:13px}
-</style></head>
-<body>
-<header>
- <h1>循環 / 負循環矩陣　病態化實驗室</h1>
- <p>用<b>研究推導的封閉公式「預測」</b>病態臨界，再用 <b>FFT 實測「驗證」</b>：左＝循環、右＝負循環</p>
-</header>
+ summary.predsum{cursor:pointer;font-size:16px;font-weight:700;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ summary.predsum::-webkit-details-marker{display:none}
+ summary.predsum::before{content:'▸';color:var(--accent)}
+ details[open] summary.predsum::before{content:'▾'}
+ #predMini{font-size:13px;font-weight:600;color:var(--muted)}
+ details.exp{margin-top:6px}details.exp summary{cursor:pointer;color:var(--accent);font-size:13px}
+</style></head><body>
+<header><h1>循環 / 負循環矩陣　病態化實驗室</h1>
+ <p>用<b>研究公式「預測」</b>病態臨界，再用 <b>FFT</b>（快速傅立葉轉換，用來快速算矩陣特徵值）實測「驗證」：左＝循環、右＝負循環</p></header>
 <div class="wrap">
 
  <div class="card">
-  <div class="tabs">
-   <div class="tab on" id="tabGeo">等比數列（公比 r）</div>
-   <div class="tab" id="tabArith">等差數列（a/d）</div>
-  </div>
-  <div class="row" style="margin-bottom:10px">
-   <div class="ctrl">
-    <label id="pLabel">公比 r（越接近 1 越病態）</label>
-    <input type="range" id="slider" min="0" max="0.998" step="0.001" value="0.9">
-    <div>目前值：<span class="val" id="pVal">0.900</span></div>
-   </div>
-   <div>
-    <label>影像精度（門檻 = 1/ε）</label>
-    <div class="bits" id="bits"><button data-b="1">1-bit (2)</button><button data-b="8" class="on">8-bit (256)</button><button data-b="16">16-bit (65536)</button></div>
-    <label style="margin-top:8px">解析度 n（皆偶數維）</label>
-    <div class="res" id="res"><button data-n="128">128</button><button data-n="256" class="on">256</button><button data-n="512">512</button></div>
-   </div>
-  </div>
-  <div class="orig">
-   <div><label>原圖（灰階 n×n）</label><canvas id="origCanvas" class="img" style="max-width:92px" width="256" height="256"></canvas></div>
-   <div>
-    <input type="file" id="file" accept="image/*" style="display:none">
-    <button class="btn" id="upBtn">上傳自己的圖片</button>
-    <p class="hint">沒上傳就用內建測試圖。逐「列」套用 n×n 矩陣，模糊呈水平方向。</p>
-   </div>
+  <div class="ctrlbar">
+   <div class="grp"><span class="glab">數列</span>
+    <button class="seg on" id="tabGeo">等比 r</button><button class="seg" id="tabArith">等差 a/d</button></div>
+   <div class="grp"><span class="glab">精度</span>
+    <span class="bits" id="bits"><button data-b="1">1-bit</button><button data-b="8" class="on">8-bit</button><button data-b="16">16-bit</button></span></div>
+   <div class="grp"><span class="glab">n</span>
+    <span class="res" id="res"><button data-n="128">128</button><button data-n="256" class="on">256</button><button data-n="512">512</button></span></div>
+   <button class="btn" id="upBtn">上傳圖片</button>
+   <input type="file" id="file" accept="image/*" style="display:none">
+   <span class="glab">原圖</span><canvas id="origCanvas" width="256" height="256"></canvas>
   </div>
  </div>
 
- <div class="card">
-  <h2>🧮 用研究公式「預測」（完全不跑 FFT）</h2>
-  <div class="fbox" id="formulaBox">—</div>
-  <div class="ub" id="ubLine">—</div>
-  <div class="predrow">
-   <div class="lab" style="color:var(--accent)">循環預測</div>
-   <div class="bar"><canvas id="barC" width="260" height="24"></canvas><div class="scale"><span id="barClo"></span><span id="barChi"></span></div></div>
-   <div class="verdict" id="verdictC">—</div>
+ <details class="card">
+  <summary class="predsum">🧮 用研究公式「預測」<span id="predMini">　點開看公式與臨界預測</span></summary>
+  <div style="margin-top:12px">
+   <div class="fbox" id="formulaBox">—</div>
+   <div class="ub" id="ubLine">—</div>
+   <div><span class="verdict" id="verdictC">—</span>　<span class="verdict" id="verdictN">—</span></div>
+   <p class="hint">臨界參數由<b>封閉公式</b>直接算出（非試誤）。對應報告三色：🟩恆可還原／🟨可調／🟥恆病態。</p>
   </div>
-  <div class="predrow">
-   <div class="lab" style="color:var(--accent)">負循環預測</div>
-   <div class="bar"><canvas id="barN" width="260" height="24"></canvas><div class="scale"><span id="barNlo"></span><span id="barNhi"></span></div></div>
-   <div class="verdict" id="verdictN">—</div>
+ </details>
+
+ <div class="card sliderbox">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+   <label id="pLabel" style="font-size:14px;font-weight:700;color:var(--accent)">公比 r（越接近 1 越病態）</label>
+   <button class="btn demo" id="demoBtn">▶ 一鍵示範</button>
   </div>
-  <p class="hint">條帶：綠＝公式算出 cond&lt;門檻（可還原）、紅＝cond≥門檻（病態）；黑線＝目前參數——這條分界是<b>公式直接算的</b>，不是試出來的。右側徽章對應報告三色：🟩恆可還原／🟨可調（有臨界）／🟥恆病態。</p>
+  <div class="srow"><canvas id="trackCanvas" width="768" height="30"></canvas><input type="range" id="slider" min="0" max="0.998" step="0.001" value="0.9"></div>
+  <div>目前值：<span class="val" id="pVal">0.900</span>　<span class="hint">拉桿底色＝公式預測（上＝循環、下＝負循環；綠=可還原、紅=病態）</span></div>
  </div>
 
  <div class="card">
   <h2>🔬 FFT 實測「驗證」（還原結果）</h2>
   <div class="panels">
-   <div class="panel"><h3>左：循環矩陣（circulant）</h3><canvas id="circCanvas" class="img" width="256" height="256"></canvas><div class="status ok" id="circStatus">—</div></div>
-   <div class="panel"><h3>右：負循環矩陣（negacyclic）</h3><canvas id="negaCanvas" class="img" width="256" height="256"></canvas><div class="status ok" id="negaStatus">—</div></div>
+   <div class="panel"><h3>左：循環矩陣（circulant）</h3>
+    <div class="subimgs">
+     <figure><figcaption>① 模糊（存 N-bit）</figcaption><canvas id="circBlur" class="simg" width="256" height="256"></canvas></figure>
+     <figure><figcaption>② 反矩陣還原</figcaption><canvas id="circCanvas" class="simg" width="256" height="256"></canvas></figure>
+    </div>
+    <div class="status ok" id="circStatus">—</div></div>
+   <div class="panel"><h3>右：負循環矩陣（negacyclic）</h3>
+    <div class="subimgs">
+     <figure><figcaption>① 模糊（存 N-bit）</figcaption><canvas id="negaBlur" class="simg" width="256" height="256"></canvas></figure>
+     <figure><figcaption>② 反矩陣還原</figcaption><canvas id="negaCanvas" class="simg" width="256" height="256"></canvas></figure>
+    </div>
+    <div class="status ok" id="negaStatus">—</div></div>
   </div>
-  <details><summary>這和「我的研究」有什麼關係？（給評審看）</summary>
-   <p class="hint" style="line-height:1.7">
-   FFT 只能「算出某一個矩陣」的條件數；但我的研究推導出<b>封閉公式</b>，能對<b>任何 n、任何參數、任何精度</b>直接<b>預測</b>病態臨界——上方紅綠分界就是公式算的，下方 FFT 還原結果證明預測正確（狀態列顯示「公式 cond ＝ 實測 cond」）。
-   更關鍵：我證明<b>循環的 cond 上限是 ∞</b>（總能被某參數推爆）、<b>負循環上限只有 ~2n/π</b>（有界）——所以常出現「同精度下負循環恆可還原、循環卻會炸」，這是 FFT 試不出、只有公式能斷言的。
-   </p>
+  <details class="exp"><summary>備註</summary>
+   <p class="hint" style="line-height:1.7">FFT 只能算「某一個」矩陣的條件數；我的研究推導出<b>封閉公式</b>，能對任何 n、任何參數、任何精度直接<b>預測</b>病態臨界（拉桿底色就是公式算的）。更關鍵：我證明<b>循環 cond 上限 ∞</b>、<b>負循環上限 ~2n/π</b>（有界），才會有「同精度下負循環恆可還原、循環卻炸」——只有公式能斷言，FFT 只是現場驗證。</p>
   </details>
  </div>
  <p class="hint" style="text-align:center">離線可用．所有運算都在你的瀏覽器即時完成．</p>
@@ -237,22 +236,20 @@ function condUpperBound(mode, n, twisted){
 
 
 
-let N=256, mode='geo', bits=8, origRows=null, curImg=null;
+let N=256, mode='geo', bits=8, origRows=null, curImg=null, demoRAF=null;
 const $=id=>document.getElementById(id);
 const slider=$('slider');
 const pmin=()=>0, pmax=()=>mode==='geo'?0.998:50;
 const fmtP=v=>mode==='geo'?v.toFixed(3):v.toFixed(1);
 
-function setMode(m){
- mode=m; $('tabGeo').classList.toggle('on',m==='geo'); $('tabArith').classList.toggle('on',m==='arith');
+function setMode(m){mode=m;$('tabGeo').classList.toggle('on',m==='geo');$('tabArith').classList.toggle('on',m==='arith');
  if(m==='geo'){slider.min=0;slider.max=0.998;slider.step=0.001;slider.value=0.9;$('pLabel').textContent='公比 r（越接近 1 越病態）';}
  else{slider.min=0;slider.max=50;slider.step=0.1;slider.value=0;$('pLabel').textContent='a/d（越小越接近純等差）';}
- onParam();
-}
-$('tabGeo').onclick=()=>setMode('geo'); $('tabArith').onclick=()=>setMode('arith');
+ onParam();}
+$('tabGeo').onclick=()=>setMode('geo');$('tabArith').onclick=()=>setMode('arith');
 $('bits').onclick=e=>{if(e.target.dataset.b){bits=+e.target.dataset.b;[...$('bits').children].forEach(b=>b.classList.toggle('on',b===e.target));schedule();}};
 $('res').onclick=e=>{if(e.target.dataset.n){N=+e.target.dataset.n;[...$('res').children].forEach(b=>b.classList.toggle('on',b===e.target));
- ['origCanvas','circCanvas','negaCanvas'].forEach(id=>{$(id).width=N;$(id).height=N;}); if(curImg)loadImage(curImg);}};
+ ['origCanvas','circCanvas','negaCanvas','circBlur','negaBlur'].forEach(id=>{$(id).width=N;$(id).height=N;});if(curImg)loadImage(curImg);}};
 
 function loadImage(img){curImg=img;const c=document.createElement('canvas');c.width=N;c.height=N;const g=c.getContext('2d');g.drawImage(img,0,0,N,N);
  const d=g.getImageData(0,0,N,N).data;origRows=[];
@@ -262,63 +259,62 @@ function drawRows(canvas,rows){const g=canvas.getContext('2d');const im=g.create
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=rows[y][x];v=v<0?0:v>1?1:v;const p=Math.round(v*255);const i=(y*N+x)*4;d[i]=d[i+1]=d[i+2]=p;d[i+3]=255;}
  g.putImageData(im,0,0);}
 function kernel(){return mode==='geo'?geoKernel(N,+slider.value):arithKernel(N,+slider.value);}
-function processImage(E,tw){const o=[];for(let y=0;y<N;y++)o.push(processRow(origRows[y],E,bits,tw).xhat);return o;}
+function processImage(E,tw){const b=[],xh=[];for(let y=0;y<N;y++){const r=processRow(origRows[y],E,bits,tw);b.push(r.b);xh.push(r.xhat);}return {b,xh};}
 
-/* 公式文字（偶數維；奇數維註記見報告） */
 function formulaText(){
- const T=Math.pow(2,bits);
- if(mode==='geo') return '循環 <code>cond = (1+r)/(1−r)</code>　｜　負循環 <code>cond = √[(1+2r·cos(π/n)+r²)/(1−2r·cos(π/n)+r²)]</code>　（偶數維）';
+ if(mode==='geo')return '循環 <code>cond = (1+r)/(1−r)</code>　｜　負循環 <code>cond = √[(1+2r·cos(π/n)+r²)/(1−2r·cos(π/n)+r²)]</code>（偶數維）';
  return '循環 <code>cond = 2(a/d)+(n−1)</code>　｜　負循環 <code>cond = (1+c)/(1−c)·√[(A²−2ABc+B²)/(A²+2ABc+B²)]</code>, <code>A=2a+nd, B=2a+(n−2)d, c=cos(π/n)</code>';
 }
-/* 預測條：用封閉公式畫紅綠；回傳 verdict */
-function drawPred(canvas,tw){
- const W=canvas.width,H=canvas.height,g=canvas.getContext('2d'),T=Math.pow(2,bits),lo=pmin(),hi=pmax();
- const im=g.createImageData(W,H);
- for(let x=0;x<W;x++){const p=lo+(x/(W-1))*(hi-lo);const bad=condFormula(mode,p,N,tw)>=T;const col=bad?[209,72,63]:[74,157,91];
-  for(let y=0;y<H;y++){const i=(y*W+x)*4;im.data[i]=col[0];im.data[i+1]=col[1];im.data[i+2]=col[2];im.data[i+3]=255;}}
- g.putImageData(im,0,0);
- const px=Math.round((+slider.value-lo)/(hi-lo)*(W-1));g.fillStyle='#111';g.fillRect(px-1,0,2,H);g.fillStyle='#fff';g.fillRect(px-2,0,1,H);
- // verdict：用二分法精算臨界參數（封閉公式單調）
- const loBad=condFormula(mode,lo,N,tw)>=T, hiBad=condFormula(mode,hi,N,tw)>=T;
- if(loBad===hiBad) return loBad?{t:'bad'}:{t:'ok'};
- let a=lo,b=hi;for(let it=0;it<48;it++){const mId=(a+b)/2;const bm=condFormula(mode,mId,N,tw)>=T;if(bm===loBad)a=mId;else b=mId;}
- return {t:'cross',p:(a+b)/2,hiBad};
-}
-function setVerdict(el,v){
- const unit=mode==='geo'?'r':'a/d';
- if(v.t==='ok'){el.className='verdict ok';el.textContent='🟩 恆可還原（任何'+unit+'都算得回）';}
- else if(v.t==='bad'){el.className='verdict bad';el.textContent='🟥 恆病態（任何'+unit+'都算不回）';}
- else{el.className='verdict mix';const p=fmtP(v.p);el.innerHTML='🟨 可調：臨界 '+unit+' ≈ <b>'+p+'</b>（'+(v.hiBad?(unit+' ≥ '+p):(unit+' ≤ '+p))+' 時病態）';}
-}
-function setStatus(el,condFormulaVal,condFFT){
- const T=Math.pow(2,bits),bad=condFFT>=T;el.className='status '+(bad?'bad':'ok');
+function verdictOf(tw){const T=Math.pow(2,bits),lo=pmin(),hi=pmax();
+ const lob=condFormula(mode,lo,N,tw)>=T,hib=condFormula(mode,hi,N,tw)>=T;
+ if(lob===hib)return lob?{t:'bad'}:{t:'ok'};
+ let a=lo,b=hi;for(let i=0;i<48;i++){const m=(a+b)/2;if((condFormula(mode,m,N,tw)>=T)===lob)a=m;else b=m;}
+ return {t:'cross',p:(a+b)/2,hiBad:hib};}
+function setVerdict(el,v,name){const unit=mode==='geo'?'r':'a/d';
+ if(v.t==='ok'){el.className='verdict ok';el.textContent=name+'：🟩 恆可還原';}
+ else if(v.t==='bad'){el.className='verdict bad';el.textContent=name+'：🟥 恆病態';}
+ else{el.className='verdict mix';const p=fmtP(v.p);el.innerHTML=name+'：🟨 可調（臨界 '+unit+'≈<b>'+p+'</b>，'+(v.hiBad?(unit+'≥'+p):(unit+'≤'+p))+' 病態）';}}
+function drawTrack(){const cv=$('trackCanvas'),W=cv.width,H=cv.height,g=cv.getContext('2d'),T=Math.pow(2,bits),lo=pmin(),hi=pmax();
+ const im=g.createImageData(W,H);const G=[169,217,160],R=[243,160,157];
+ for(let x=0;x<W;x++){const p=lo+(x/(W-1))*(hi-lo);const cb=condFormula(mode,p,N,false)>=T,nb=condFormula(mode,p,N,true)>=T;
+  for(let y=0;y<H;y++){const col=(y<H/2)?(cb?R:G):(nb?R:G);const i=(y*W+x)*4;im.data[i]=col[0];im.data[i+1]=col[1];im.data[i+2]=col[2];im.data[i+3]=255;}}
+ g.putImageData(im,0,0);g.fillStyle='rgba(255,255,255,.7)';g.fillRect(0,H/2-0.5,W,1);}
+function setStatus(el,cf,cfft){const T=Math.pow(2,bits),bad=cfft>=T;el.className='status '+(bad?'bad':'ok');
  const f=v=>v>=1000?v.toExponential(2):v.toFixed(1);
- el.innerHTML=(bad?'病態化 ✗（算不回來）':'恆可還原 ✓（算得回）')+
-  '<span class="n">公式 cond = '+f(condFormulaVal)+'　＝　FFT 實測 = '+f(condFFT)+'　門檻 '+T+'</span>';
-}
-function render(){
- if(!origRows)return;
+ const mult=cfft/T, ms=mult>=10?mult.toFixed(0):mult.toFixed(1);
+ const head=bad?('病態化：誤差被放大（門檻的 '+ms+' 倍）'):'恆可還原 ✓（算得回）';
+ el.innerHTML=head+'<span class="n">公式 cond = '+f(cf)+'　＝　FFT 實測 = '+f(cfft)+'　門檻 '+T+'</span>';}
+function render(){if(!origRows)return;
  const c=kernel();const Ec=eig(c,false),En=eig(c,true);
- const condC_fft=condOf(Ec),condN_fft=condOf(En);
- const condC_f=condFormula(mode,+slider.value,N,false),condN_f=condFormula(mode,+slider.value,N,true);
- // 公式預測卡
+ const cCf=condFormula(mode,+slider.value,N,false),cNf=condFormula(mode,+slider.value,N,true);
  $('formulaBox').innerHTML=formulaText();
  const ubN=condUpperBound(mode,N,true);
- $('ubLine').innerHTML='條件數上限（研究結論）：循環 <b>∞</b>（可被推爆）　｜　負循環 <b>'+ubN.toFixed(0)+'</b> ≈ 2n/π（有界）'+
-   (ubN<Math.pow(2,bits)?'　<span class="matchbadge">此精度下負循環恆可還原</span>':'');
- setVerdict($('verdictC'),drawPred($('barC'),false));
- setVerdict($('verdictN'),drawPred($('barN'),true));
- $('barClo').textContent=fmtP(pmin());$('barChi').textContent=fmtP(pmax());
- $('barNlo').textContent=fmtP(pmin());$('barNhi').textContent=fmtP(pmax());
- // FFT 實測
- drawRows($('circCanvas'),processImage(Ec,false));drawRows($('negaCanvas'),processImage(En,true));
- setStatus($('circStatus'),condC_f,condC_fft);setStatus($('negaStatus'),condN_f,condN_fft);
-}
+ $('ubLine').innerHTML='條件數上限（研究結論）：循環 <b>∞</b>　｜　負循環 <b>'+ubN.toFixed(0)+'</b> ≈ 2n/π（有界）'+(ubN<Math.pow(2,bits)?'　<span class="matchbadge">此精度下負循環恆可還原</span>':'');
+ const vC=verdictOf(false),vN=verdictOf(true);
+ setVerdict($('verdictC'),vC,'循環');setVerdict($('verdictN'),vN,'負循環');
+ const sv=v=>v.t==='ok'?'🟩恆可還原':v.t==='bad'?'🟥恆病態':'🟨可調';
+ $('predMini').textContent='　循環 '+sv(vC)+'　｜　負循環 '+sv(vN);
+ drawTrack();
+ const pc=processImage(Ec,false),pn=processImage(En,true);
+ drawRows($('circBlur'),pc.b);drawRows($('circCanvas'),pc.xh);
+ drawRows($('negaBlur'),pn.b);drawRows($('negaCanvas'),pn.xh);
+ setStatus($('circStatus'),cCf,condOf(Ec));setStatus($('negaStatus'),cNf,condOf(En));}
 let raf=null;function schedule(){if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(render);}
 function onParam(){$('pVal').textContent=fmtP(+slider.value);schedule();}
-slider.addEventListener('input',onParam);
+slider.addEventListener('input',()=>{if(demoRAF){cancelAnimationFrame(demoRAF);demoRAF=null;$('demoBtn').textContent='▶ 一鍵示範';}onParam();});
+
+/* 一鍵示範：從乾淨自動掃到炸掉 */
+function toggleDemo(){
+ if(demoRAF){cancelAnimationFrame(demoRAF);demoRAF=null;$('demoBtn').textContent='▶ 一鍵示範';return;}
+ $('demoBtn').textContent='■ 停止';
+ const start=pmin(), end=pmax(), dur=5000, t0=performance.now();
+ function step(t){let u=Math.min(1,(t-t0)/dur);const e=u*u*(3-2*u); // smoothstep
+  slider.value=start+e*(end-start);onParam();
+  if(u<1)demoRAF=requestAnimationFrame(step);else{demoRAF=null;$('demoBtn').textContent='▶ 一鍵示範';}}
+ demoRAF=requestAnimationFrame(step);}
+$('demoBtn').onclick=toggleDemo;
+
 $('upBtn').onclick=()=>$('file').click();
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>loadImage(img);img.src=URL.createObjectURL(f);};
 const di=new Image();di.onload=()=>loadImage(di);di.src=DEFAULT_IMG;
-</script>
-</body></html>
+</script></body></html>
