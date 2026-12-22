@@ -40,8 +40,10 @@
  .bar{position:relative;flex:1;min-width:220px}
  .bar canvas{width:100%;height:24px;display:block;border-radius:6px;border:1px solid var(--line)}
  .bar .scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:2px}
- .verdict{font-size:13px;font-weight:700;min-width:170px}
- .verdict.ok{color:var(--greeni)}.verdict.bad{color:var(--redi)}.verdict.mix{color:#9a6b00}
+ .verdict{font-size:13px;font-weight:700;min-width:160px;padding:5px 11px;border-radius:8px;display:inline-block}
+ .verdict.ok{background:var(--green);color:var(--greeni)}
+ .verdict.bad{background:var(--red);color:var(--redi)}
+ .verdict.mix{background:#fdeeb3;color:#9a6b00}
  .ub{font-size:13px;color:var(--ink);margin-top:4px}
  .matchbadge{display:inline-block;background:#e6f4ea;color:#1f7a2e;border:1px solid #bfe3c9;border-radius:20px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:6px}
  details{margin-top:6px}summary{cursor:pointer;color:var(--accent);font-size:13px}
@@ -95,7 +97,7 @@
    <div class="bar"><canvas id="barN" width="260" height="24"></canvas><div class="scale"><span id="barNlo"></span><span id="barNhi"></span></div></div>
    <div class="verdict" id="verdictN">—</div>
   </div>
-  <p class="hint">綠＝公式算出 cond&lt;門檻（可還原）、紅＝cond≥門檻（病態）；黑線＝目前參數。這條紅綠分界是<b>你的公式直接算出來的</b>，不是試出來的。</p>
+  <p class="hint">條帶：綠＝公式算出 cond&lt;門檻（可還原）、紅＝cond≥門檻（病態）；黑線＝目前參數——這條分界是<b>公式直接算的</b>，不是試出來的。右側徽章對應報告三色：🟩恆可還原／🟨可調（有臨界）／🟥恆病態。</p>
  </div>
 
  <div class="card">
@@ -284,9 +286,9 @@ function drawPred(canvas,tw){
 }
 function setVerdict(el,v){
  const unit=mode==='geo'?'r':'a/d';
- if(v.t==='ok'){el.className='verdict ok';el.textContent='恆可還原 ✓（任何'+unit+'都算得回）';}
- else if(v.t==='bad'){el.className='verdict bad';el.textContent='恆病態 ✗（任何'+unit+'都算不回）';}
- else{el.className='verdict mix';const p=fmtP(v.p);el.innerHTML='臨界 '+unit+' ≈ <b>'+p+'</b>：'+(v.hiBad?(unit+' ≥ '+p):(unit+' ≤ '+p))+' 時病態';}
+ if(v.t==='ok'){el.className='verdict ok';el.textContent='🟩 恆可還原（任何'+unit+'都算得回）';}
+ else if(v.t==='bad'){el.className='verdict bad';el.textContent='🟥 恆病態（任何'+unit+'都算不回）';}
+ else{el.className='verdict mix';const p=fmtP(v.p);el.innerHTML='🟨 可調：臨界 '+unit+' ≈ <b>'+p+'</b>（'+(v.hiBad?(unit+' ≥ '+p):(unit+' ≤ '+p))+' 時病態）';}
 }
 function setStatus(el,condFormulaVal,condFFT){
  const T=Math.pow(2,bits),bad=condFFT>=T;el.className='status '+(bad?'bad':'ok');
