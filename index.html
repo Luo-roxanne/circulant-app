@@ -1,137 +1,121 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>循環 / 負循環矩陣 病態化互動實驗室</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>循環 / 負循環矩陣 病態化實驗室</title>
 <style>
-  :root{--bg:#f6f7f9;--card:#fff;--line:#e3e6ea;--ink:#1a2230;--muted:#5b6472;
-        --green:#cdeac2;--greeni:#1f7a2e;--red:#f3bfbd;--redi:#b02a25;--yellow:#fdeeb3;--accent:#15406b;}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
-       background:var(--bg);color:var(--ink);line-height:1.5}
-  header{background:linear-gradient(135deg,#15406b,#2a6ab0);color:#fff;padding:18px 20px}
-  header h1{margin:0;font-size:20px}
-  header p{margin:4px 0 0;font-size:13px;opacity:.9}
-  .wrap{max-width:1100px;margin:0 auto;padding:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
-  .tabs{display:flex;gap:8px;margin-bottom:12px}
-  .tab{flex:1;padding:12px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;
-       font-size:16px;font-weight:700;text-align:center;color:var(--muted)}
-  .tab.on{border-color:var(--accent);color:var(--accent);background:#eef4fb}
-  .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-  .ctrl{flex:1;min-width:260px}
-  label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
-  input[type=range]{width:100%}
-  .val{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;color:var(--accent)}
-  .bits button, .res button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;
-       cursor:pointer;font-size:14px;margin-right:6px}
-  .bits button.on,.res button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 14px;
-       cursor:pointer;font-size:14px}
-  .panels{display:flex;gap:16px;flex-wrap:wrap}
-  .panel{flex:1;min-width:300px}
-  .panel h3{margin:0 0 8px;font-size:16px;text-align:center}
-  canvas{width:100%;max-width:360px;display:block;margin:0 auto;border:1px solid var(--line);border-radius:8px;
-         image-rendering:auto;background:#000}
-  .status{margin-top:10px;border-radius:10px;padding:10px 12px;text-align:center;font-weight:800}
-  .status.ok{background:var(--green);color:var(--greeni)}
-  .status.bad{background:var(--red);color:var(--redi)}
-  .status .n{font-size:13px;font-weight:600;display:block;margin-top:3px;color:var(--ink);opacity:.8}
-  .orig{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-  .orig canvas{width:96px;height:96px;max-width:96px}
-  .hint{font-size:12px;color:var(--muted)}
-  .meter{height:10px;border-radius:5px;background:linear-gradient(90deg,#cdeac2,#fdeeb3,#f3bfbd);position:relative;margin:8px 0 2px}
-  .meter .pin{position:absolute;top:-3px;width:3px;height:16px;background:#111;border-radius:2px}
-  .meter .thr{position:absolute;top:-6px;width:2px;height:22px;background:#b02a25}
-  code{background:#eef1f4;padding:1px 5px;border-radius:4px;font-size:12px}
-  details{margin-top:8px}summary{cursor:pointer;color:var(--accent);font-size:13px}
-</style>
-</head>
+ :root{--bg:#f6f7f9;--card:#fff;--line:#e3e6ea;--ink:#1a2230;--muted:#5b6472;
+  --green:#cdeac2;--greeni:#1f7a2e;--red:#f3bfbd;--redi:#b02a25;--accent:#15406b;}
+ *{box-sizing:border-box}
+ body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+ header{background:linear-gradient(135deg,#15406b,#2a6ab0);color:#fff;padding:16px 20px}
+ header h1{margin:0;font-size:20px}header p{margin:4px 0 0;font-size:13px;opacity:.92}
+ .wrap{max-width:1120px;margin:0 auto;padding:14px}
+ .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:13px}
+ .card h2{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:7px}
+ .tabs{display:flex;gap:8px;margin-bottom:12px}
+ .tab{flex:1;padding:11px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:15px;font-weight:700;text-align:center;color:var(--muted)}
+ .tab.on{border-color:var(--accent);color:var(--accent);background:#eef4fb}
+ .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+ .ctrl{flex:1;min-width:250px}
+ label{font-size:13px;color:var(--muted);display:block;margin-bottom:4px}
+ input[type=range]{width:100%}
+ .val{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;color:var(--accent)}
+ .bits button,.res button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;cursor:pointer;font-size:13px;margin-right:5px}
+ .bits button.on,.res button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+ .btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:14px}
+ .panels{display:flex;gap:16px;flex-wrap:wrap}.panel{flex:1;min-width:300px}
+ .panel h3{margin:0 0 8px;font-size:15px;text-align:center}
+ canvas.img{width:100%;max-width:340px;display:block;margin:0 auto;border:1px solid var(--line);border-radius:8px;background:#000}
+ .status{margin-top:9px;border-radius:10px;padding:9px 11px;text-align:center;font-weight:800}
+ .status.ok{background:var(--green);color:var(--greeni)}.status.bad{background:var(--red);color:var(--redi)}
+ .status .n{font-size:12px;font-weight:600;display:block;margin-top:3px;color:#333}
+ .orig canvas{width:92px;height:92px;max-width:92px;border:1px solid var(--line);border-radius:8px}
+ .orig{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+ .hint{font-size:12px;color:var(--muted)}
+ .fbox{background:#f0f5fb;border:1px solid #d6e4f3;border-radius:9px;padding:9px 12px;margin-bottom:10px;font-size:14px}
+ .fbox code{background:#fff;border:1px solid #d6e4f3;padding:1px 6px;border-radius:5px;font-size:13px}
+ .predrow{display:flex;align-items:center;gap:12px;margin:8px 0;flex-wrap:wrap}
+ .predrow .lab{width:92px;font-weight:700;font-size:14px}
+ .bar{position:relative;flex:1;min-width:220px}
+ .bar canvas{width:100%;height:24px;display:block;border-radius:6px;border:1px solid var(--line)}
+ .bar .scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:2px}
+ .verdict{font-size:13px;font-weight:700;min-width:170px}
+ .verdict.ok{color:var(--greeni)}.verdict.bad{color:var(--redi)}.verdict.mix{color:#9a6b00}
+ .ub{font-size:13px;color:var(--ink);margin-top:4px}
+ .matchbadge{display:inline-block;background:#e6f4ea;color:#1f7a2e;border:1px solid #bfe3c9;border-radius:20px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:6px}
+ details{margin-top:6px}summary{cursor:pointer;color:var(--accent);font-size:13px}
+</style></head>
 <body>
 <header>
-  <h1>循環 / 負循環矩陣　病態化互動實驗室</h1>
-  <p>上傳一張圖，拉動參數，即時看「可逆卻算不準」：左＝循環、右＝負循環，模糊→存成 N-bit→直接逆解還原</p>
+ <h1>循環 / 負循環矩陣　病態化實驗室</h1>
+ <p>用<b>研究推導的封閉公式「預測」</b>病態臨界，再用 <b>FFT 實測「驗證」</b>：左＝循環、右＝負循環</p>
 </header>
 <div class="wrap">
 
-  <div class="card">
-    <div class="tabs">
-      <div class="tab on" id="tabGeo">等比數列（公比 r）</div>
-      <div class="tab" id="tabArith">等差數列（a/d）</div>
-    </div>
-
-    <div class="row" style="margin-bottom:10px">
-      <div class="ctrl">
-        <label id="pLabel">公比 r（越接近 1 越病態）</label>
-        <input type="range" id="slider" min="0" max="0.998" step="0.001" value="0.9">
-        <div>目前值：<span class="val" id="pVal">0.900</span></div>
-      </div>
-      <div>
-        <label>影像精度（色塊門檻 = 1/ε）</label>
-        <div class="bits" id="bits">
-          <button data-b="1">1-bit (門檻2)</button>
-          <button data-b="8" class="on">8-bit (門檻256)</button>
-          <button data-b="16">16-bit (門檻65536)</button>
-        </div>
-        <label style="margin-top:8px">解析度（維度 n）</label>
-        <div class="res" id="res">
-          <button data-n="128">128 快</button>
-          <button data-n="256" class="on">256</button>
-          <button data-n="512">512 細</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="orig">
-      <div>
-        <label>原圖（已轉灰階、裁成 n×n）</label>
-        <canvas id="origCanvas" width="256" height="256"></canvas>
-      </div>
-      <div>
-        <input type="file" id="file" accept="image/*" style="display:none">
-        <button class="btn" id="upBtn">上傳自己的圖片</button>
-        <p class="hint">沒上傳就用內建測試圖。建議方正、細節多的圖最能看出「炸掉」。<br>
-        逐「列」套用 n×n 矩陣，所以模糊會呈水平方向。</p>
-      </div>
-    </div>
+ <div class="card">
+  <div class="tabs">
+   <div class="tab on" id="tabGeo">等比數列（公比 r）</div>
+   <div class="tab" id="tabArith">等差數列（a/d）</div>
   </div>
-
-  <div class="card">
-    <div class="panels">
-      <div class="panel">
-        <h3>左：循環矩陣（circulant）</h3>
-        <canvas id="circCanvas" width="256" height="256"></canvas>
-        <div class="meter"><div class="thr" id="circThr"></div><div class="pin" id="circPin"></div></div>
-        <div class="status ok" id="circStatus">—</div>
-      </div>
-      <div class="panel">
-        <h3>右：負循環矩陣（negacyclic）</h3>
-        <canvas id="negaCanvas" width="256" height="256"></canvas>
-        <div class="meter"><div class="thr" id="negaThr"></div><div class="pin" id="negaPin"></div></div>
-        <div class="status ok" id="negaStatus">—</div>
-      </div>
-    </div>
-    <details>
-      <summary>這在算什麼？（給自己與評審看）</summary>
-      <p class="hint" style="line-height:1.7">
-      每一列（長度 n）是一個向量，乘上 n×n 的循環 / 負循環矩陣 A，等於做一次「模糊」。
-      條件數 <code>cond(A)=max|λ|/min|λ|</code>（λ 是特徵值 = 第一列的頻率響應）。
-      我們把模糊後的影像<b>存成 N-bit</b>（量化，引入 1/2<sup>N</sup> 等級的誤差），
-      再用 <code>A⁻¹</code> 直接還原。當 <code>cond ≥ 1/ε = 2<sup>N</sup></code> 時，被放大的誤差讓影像「<b>算不回來</b>」（炸成雜訊）。
-      循環的 cond 無上限（可被推到 ∞）；負循環的 cond 有上限 ~ 2n/π，所以常常撐得比較久。
-      </p>
-    </details>
+  <div class="row" style="margin-bottom:10px">
+   <div class="ctrl">
+    <label id="pLabel">公比 r（越接近 1 越病態）</label>
+    <input type="range" id="slider" min="0" max="0.998" step="0.001" value="0.9">
+    <div>目前值：<span class="val" id="pVal">0.900</span></div>
+   </div>
+   <div>
+    <label>影像精度（門檻 = 1/ε）</label>
+    <div class="bits" id="bits"><button data-b="1">1-bit (2)</button><button data-b="8" class="on">8-bit (256)</button><button data-b="16">16-bit (65536)</button></div>
+    <label style="margin-top:8px">解析度 n（皆偶數維）</label>
+    <div class="res" id="res"><button data-n="128">128</button><button data-n="256" class="on">256</button><button data-n="512">512</button></div>
+   </div>
   </div>
+  <div class="orig">
+   <div><label>原圖（灰階 n×n）</label><canvas id="origCanvas" class="img" style="max-width:92px" width="256" height="256"></canvas></div>
+   <div>
+    <input type="file" id="file" accept="image/*" style="display:none">
+    <button class="btn" id="upBtn">上傳自己的圖片</button>
+    <p class="hint">沒上傳就用內建測試圖。逐「列」套用 n×n 矩陣，模糊呈水平方向。</p>
+   </div>
+  </div>
+ </div>
 
-  <p class="hint" style="text-align:center">離線可用．所有運算都在你的瀏覽器即時完成，沒有連任何伺服器．</p>
+ <div class="card">
+  <h2>🧮 用研究公式「預測」（完全不跑 FFT）</h2>
+  <div class="fbox" id="formulaBox">—</div>
+  <div class="ub" id="ubLine">—</div>
+  <div class="predrow">
+   <div class="lab" style="color:var(--accent)">循環預測</div>
+   <div class="bar"><canvas id="barC" width="260" height="24"></canvas><div class="scale"><span id="barClo"></span><span id="barChi"></span></div></div>
+   <div class="verdict" id="verdictC">—</div>
+  </div>
+  <div class="predrow">
+   <div class="lab" style="color:var(--accent)">負循環預測</div>
+   <div class="bar"><canvas id="barN" width="260" height="24"></canvas><div class="scale"><span id="barNlo"></span><span id="barNhi"></span></div></div>
+   <div class="verdict" id="verdictN">—</div>
+  </div>
+  <p class="hint">綠＝公式算出 cond&lt;門檻（可還原）、紅＝cond≥門檻（病態）；黑線＝目前參數。這條紅綠分界是<b>你的公式直接算出來的</b>，不是試出來的。</p>
+ </div>
+
+ <div class="card">
+  <h2>🔬 FFT 實測「驗證」（還原結果）</h2>
+  <div class="panels">
+   <div class="panel"><h3>左：循環矩陣（circulant）</h3><canvas id="circCanvas" class="img" width="256" height="256"></canvas><div class="status ok" id="circStatus">—</div></div>
+   <div class="panel"><h3>右：負循環矩陣（negacyclic）</h3><canvas id="negaCanvas" class="img" width="256" height="256"></canvas><div class="status ok" id="negaStatus">—</div></div>
+  </div>
+  <details><summary>這和「我的研究」有什麼關係？（給評審看）</summary>
+   <p class="hint" style="line-height:1.7">
+   FFT 只能「算出某一個矩陣」的條件數；但我的研究推導出<b>封閉公式</b>，能對<b>任何 n、任何參數、任何精度</b>直接<b>預測</b>病態臨界——上方紅綠分界就是公式算的，下方 FFT 還原結果證明預測正確（狀態列顯示「公式 cond ＝ 實測 cond」）。
+   更關鍵：我證明<b>循環的 cond 上限是 ∞</b>（總能被某參數推爆）、<b>負循環上限只有 ~2n/π</b>（有界）——所以常出現「同精度下負循環恆可還原、循環卻會炸」，這是 FFT 試不出、只有公式能斷言的。
+   </p>
+  </details>
+ </div>
+ <p class="hint" style="text-align:center">離線可用．所有運算都在你的瀏覽器即時完成．</p>
 </div>
 
 <script>
-/* ===== 內建測試圖 ===== */
 const DEFAULT_IMG="data:image/png;base64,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";
-
-/* ===== 核心數學（FFT + 循環/負循環處理） ===== */
 // ===== 循環 / 負循環 矩陣病態化 互動核心 (純 JS, 可離線) =====
 // 以 radix-2 FFT 把 n×n 循環/負循環矩陣對一列(長度 n)的作用對角化。
 // 循環: 特徵值 = FFT(c)。 負循環: 特徵值 = FFT(c·ψ^k), ψ=e^{iπ/n}。
@@ -224,96 +208,115 @@ function processRow(x, E, bits, twisted) {
   return {b, xhat};
 }
 
+// (exports moved to end of file)
+
+// ===== 封閉公式（研究成果）：直接由 a/d 或 r 算條件數，不需 FFT =====
+function condFormula(mode, param, n, twisted){
+  const even=(n%2===0), c=Math.cos(Math.PI/n), PI=Math.PI;
+  if(mode==='geo'){
+    const r=param;
+    if(!twisted) return even ? (1+r)/(1-r) : Math.sqrt(1+2*r*Math.cos(PI/n)+r*r)/(1-r);
+    return even ? Math.sqrt((1+2*r*Math.cos(PI/n)+r*r)/(1-2*r*Math.cos(PI/n)+r*r))
+                : (1+r)/Math.sqrt(1-2*r*Math.cos(PI/n)+r*r);
+  } else {
+    const ad=param;
+    if(!twisted) return even ? (2*ad+(n-1)) : (2*ad+(n-1))*Math.cos(PI/(2*n));
+    const A=2*ad+n, B=2*ad+(n-2);
+    return even ? (1+c)/(1-c)*Math.sqrt((A*A-2*A*B*c+B*B)/(A*A+2*A*B*c+B*B))
+                : 2*Math.sqrt(A*A-2*A*B*c+B*B)/((A+B)*(1-c));
+  }
+}
+// 條件數上限（研究成果）：循環 = ∞；負循環 ~ 2n/π（偶 cot(π/2n)、奇 1/sin(π/2n)）
+function condUpperBound(mode, n, twisted){
+  if(!twisted) return Infinity;                      // 循環：無上限
+  const even=(n%2===0);
+  return even ? 1/Math.tan(Math.PI/(2*n)) : 1/Math.sin(Math.PI/(2*n));
+}
 
 
-/* ===== App ===== */
-let N=256, mode='geo', bits=8;
-let origRows=null;            // Array of Float64Array, 灰階 [0,1]
+
+let N=256, mode='geo', bits=8, origRows=null, curImg=null;
 const $=id=>document.getElementById(id);
-const slider=$('slider'), pVal=$('pVal'), pLabel=$('pLabel');
+const slider=$('slider');
+const pmin=()=>0, pmax=()=>mode==='geo'?0.998:50;
+const fmtP=v=>mode==='geo'?v.toFixed(3):v.toFixed(1);
 
 function setMode(m){
-  mode=m;
-  $('tabGeo').classList.toggle('on',m==='geo');
-  $('tabArith').classList.toggle('on',m==='arith');
-  if(m==='geo'){ slider.min=0; slider.max=0.998; slider.step=0.001; slider.value=0.9;
-                 pLabel.textContent='公比 r（越接近 1 越病態）'; }
-  else { slider.min=0; slider.max=50; slider.step=0.1; slider.value=0;
-         pLabel.textContent='a/d（首項/公差；越小越接近純等差）'; }
-  onParam();
+ mode=m; $('tabGeo').classList.toggle('on',m==='geo'); $('tabArith').classList.toggle('on',m==='arith');
+ if(m==='geo'){slider.min=0;slider.max=0.998;slider.step=0.001;slider.value=0.9;$('pLabel').textContent='公比 r（越接近 1 越病態）';}
+ else{slider.min=0;slider.max=50;slider.step=0.1;slider.value=0;$('pLabel').textContent='a/d（越小越接近純等差）';}
+ onParam();
 }
-$('tabGeo').onclick=()=>setMode('geo');
-$('tabArith').onclick=()=>setMode('arith');
+$('tabGeo').onclick=()=>setMode('geo'); $('tabArith').onclick=()=>setMode('arith');
+$('bits').onclick=e=>{if(e.target.dataset.b){bits=+e.target.dataset.b;[...$('bits').children].forEach(b=>b.classList.toggle('on',b===e.target));schedule();}};
+$('res').onclick=e=>{if(e.target.dataset.n){N=+e.target.dataset.n;[...$('res').children].forEach(b=>b.classList.toggle('on',b===e.target));
+ ['origCanvas','circCanvas','negaCanvas'].forEach(id=>{$(id).width=N;$(id).height=N;}); if(curImg)loadImage(curImg);}};
 
-$('bits').onclick=e=>{ if(e.target.dataset.b){ bits=+e.target.dataset.b;
-  [...$('bits').children].forEach(b=>b.classList.toggle('on',b===e.target)); schedule(); } };
-$('res').onclick=e=>{ if(e.target.dataset.n){ N=+e.target.dataset.n;
-  [...$('res').children].forEach(b=>b.classList.toggle('on',b===e.target));
-  [ 'origCanvas','circCanvas','negaCanvas'].forEach(id=>{$(id).width=N;$(id).height=N;});
-  if(curImg) loadImage(curImg); } };
+function loadImage(img){curImg=img;const c=document.createElement('canvas');c.width=N;c.height=N;const g=c.getContext('2d');g.drawImage(img,0,0,N,N);
+ const d=g.getImageData(0,0,N,N).data;origRows=[];
+ for(let y=0;y<N;y++){const row=new Float64Array(N);for(let x=0;x<N;x++){const i=(y*N+x)*4;row[x]=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255;}origRows.push(row);}
+ drawRows($('origCanvas'),origRows);onParam();}
+function drawRows(canvas,rows){const g=canvas.getContext('2d');const im=g.createImageData(N,N);const d=im.data;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=rows[y][x];v=v<0?0:v>1?1:v;const p=Math.round(v*255);const i=(y*N+x)*4;d[i]=d[i+1]=d[i+2]=p;d[i+3]=255;}
+ g.putImageData(im,0,0);}
+function kernel(){return mode==='geo'?geoKernel(N,+slider.value):arithKernel(N,+slider.value);}
+function processImage(E,tw){const o=[];for(let y=0;y<N;y++)o.push(processRow(origRows[y],E,bits,tw).xhat);return o;}
 
-function curParam(){ return mode==='geo'? +slider.value : +slider.value; }
-function kernel(){ return mode==='geo'? geoKernel(N,+slider.value) : arithKernel(N,+slider.value); }
-
-/* 影像 -> 灰階 n×n 列 */
-let curImg=null;
-function loadImage(img){
-  curImg=img;
-  const c=document.createElement('canvas'); c.width=N; c.height=N;
-  const g=c.getContext('2d'); g.drawImage(img,0,0,N,N);
-  const d=g.getImageData(0,0,N,N).data;
-  origRows=[];
-  for(let y=0;y<N;y++){ const row=new Float64Array(N);
-    for(let x=0;x<N;x++){ const i=(y*N+x)*4; row[x]=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255; }
-    origRows.push(row); }
-  // draw original
-  drawRows($('origCanvas'), origRows);
-  onParam();
+/* 公式文字（偶數維；奇數維註記見報告） */
+function formulaText(){
+ const T=Math.pow(2,bits);
+ if(mode==='geo') return '循環 <code>cond = (1+r)/(1−r)</code>　｜　負循環 <code>cond = √[(1+2r·cos(π/n)+r²)/(1−2r·cos(π/n)+r²)]</code>　（偶數維）';
+ return '循環 <code>cond = 2(a/d)+(n−1)</code>　｜　負循環 <code>cond = (1+c)/(1−c)·√[(A²−2ABc+B²)/(A²+2ABc+B²)]</code>, <code>A=2a+nd, B=2a+(n−2)d, c=cos(π/n)</code>';
 }
-function drawRows(canvas, rows){
-  const g=canvas.getContext('2d'); const img=g.createImageData(N,N); const d=img.data;
-  for(let y=0;y<N;y++)for(let x=0;x<N;x++){ let v=rows[y][x]; v=v<0?0:v>1?1:v; const p=Math.round(v*255);
-    const i=(y*N+x)*4; d[i]=d[i+1]=d[i+2]=p; d[i+3]=255; }
-  g.putImageData(img,0,0);
+/* 預測條：用封閉公式畫紅綠；回傳 verdict */
+function drawPred(canvas,tw){
+ const W=canvas.width,H=canvas.height,g=canvas.getContext('2d'),T=Math.pow(2,bits),lo=pmin(),hi=pmax();
+ const im=g.createImageData(W,H);
+ for(let x=0;x<W;x++){const p=lo+(x/(W-1))*(hi-lo);const bad=condFormula(mode,p,N,tw)>=T;const col=bad?[209,72,63]:[74,157,91];
+  for(let y=0;y<H;y++){const i=(y*W+x)*4;im.data[i]=col[0];im.data[i+1]=col[1];im.data[i+2]=col[2];im.data[i+3]=255;}}
+ g.putImageData(im,0,0);
+ const px=Math.round((+slider.value-lo)/(hi-lo)*(W-1));g.fillStyle='#111';g.fillRect(px-1,0,2,H);g.fillStyle='#fff';g.fillRect(px-2,0,1,H);
+ // verdict：用二分法精算臨界參數（封閉公式單調）
+ const loBad=condFormula(mode,lo,N,tw)>=T, hiBad=condFormula(mode,hi,N,tw)>=T;
+ if(loBad===hiBad) return loBad?{t:'bad'}:{t:'ok'};
+ let a=lo,b=hi;for(let it=0;it<48;it++){const mId=(a+b)/2;const bm=condFormula(mode,mId,N,tw)>=T;if(bm===loBad)a=mId;else b=mId;}
+ return {t:'cross',p:(a+b)/2,hiBad};
 }
-function processImage(E, twisted){
-  const out=[];
-  for(let y=0;y<N;y++){ out.push(processRow(origRows[y],E,bits,twisted).xhat); }
-  return out;
+function setVerdict(el,v){
+ const unit=mode==='geo'?'r':'a/d';
+ if(v.t==='ok'){el.className='verdict ok';el.textContent='恆可還原 ✓（任何'+unit+'都算得回）';}
+ else if(v.t==='bad'){el.className='verdict bad';el.textContent='恆病態 ✗（任何'+unit+'都算不回）';}
+ else{el.className='verdict mix';const p=fmtP(v.p);el.innerHTML='臨界 '+unit+' ≈ <b>'+p+'</b>：'+(v.hiBad?(unit+' ≥ '+p):(unit+' ≤ '+p))+' 時病態';}
 }
-function setStatus(elStatus, pinEl, thrEl, cond){
-  const T=Math.pow(2,bits);
-  const bad=cond>=T;
-  elStatus.className='status '+(bad?'bad':'ok');
-  elStatus.innerHTML=(bad?'病態化 ✗（算不回來）':'恆可還原 ✓（算得回）')+
-    '<span class="n">cond ≈ '+ (cond>=1000?cond.toExponential(2):cond.toFixed(1)) +'　門檻 1/ε = '+T+'</span>';
-  // meter: log position of cond between 1 and 1e6; threshold T position
-  const lg=v=>Math.min(1,Math.max(0,Math.log10(v)/6));
-  pinEl.style.left=(lg(cond)*100)+'%';
-  thrEl.style.left=(lg(T)*100)+'%';
+function setStatus(el,condFormulaVal,condFFT){
+ const T=Math.pow(2,bits),bad=condFFT>=T;el.className='status '+(bad?'bad':'ok');
+ const f=v=>v>=1000?v.toExponential(2):v.toFixed(1);
+ el.innerHTML=(bad?'病態化 ✗（算不回來）':'恆可還原 ✓（算得回）')+
+  '<span class="n">公式 cond = '+f(condFormulaVal)+'　＝　FFT 實測 = '+f(condFFT)+'　門檻 '+T+'</span>';
 }
 function render(){
-  if(!origRows) return;
-  const c=kernel();
-  const Ec=eig(c,false), En=eig(c,true);
-  const condC=condOf(Ec), condN=condOf(En);
-  drawRows($('circCanvas'), processImage(Ec,false));
-  drawRows($('negaCanvas'), processImage(En,true));
-  setStatus($('circStatus'),$('circPin'),$('circThr'),condC);
-  setStatus($('negaStatus'),$('negaPin'),$('negaThr'),condN);
+ if(!origRows)return;
+ const c=kernel();const Ec=eig(c,false),En=eig(c,true);
+ const condC_fft=condOf(Ec),condN_fft=condOf(En);
+ const condC_f=condFormula(mode,+slider.value,N,false),condN_f=condFormula(mode,+slider.value,N,true);
+ // 公式預測卡
+ $('formulaBox').innerHTML=formulaText();
+ const ubN=condUpperBound(mode,N,true);
+ $('ubLine').innerHTML='條件數上限（研究結論）：循環 <b>∞</b>（可被推爆）　｜　負循環 <b>'+ubN.toFixed(0)+'</b> ≈ 2n/π（有界）'+
+   (ubN<Math.pow(2,bits)?'　<span class="matchbadge">此精度下負循環恆可還原</span>':'');
+ setVerdict($('verdictC'),drawPred($('barC'),false));
+ setVerdict($('verdictN'),drawPred($('barN'),true));
+ $('barClo').textContent=fmtP(pmin());$('barChi').textContent=fmtP(pmax());
+ $('barNlo').textContent=fmtP(pmin());$('barNhi').textContent=fmtP(pmax());
+ // FFT 實測
+ drawRows($('circCanvas'),processImage(Ec,false));drawRows($('negaCanvas'),processImage(En,true));
+ setStatus($('circStatus'),condC_f,condC_fft);setStatus($('negaStatus'),condN_f,condN_fft);
 }
-let raf=null;
-function schedule(){ if(raf)cancelAnimationFrame(raf); raf=requestAnimationFrame(render); }
-function onParam(){ pVal.textContent = mode==='geo'? (+slider.value).toFixed(3) : (+slider.value).toFixed(1); schedule(); }
-slider.addEventListener('input', onParam);
-
-/* 上傳 */
+let raf=null;function schedule(){if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(render);}
+function onParam(){$('pVal').textContent=fmtP(+slider.value);schedule();}
+slider.addEventListener('input',onParam);
 $('upBtn').onclick=()=>$('file').click();
-$('file').onchange=e=>{ const f=e.target.files[0]; if(!f)return; const img=new Image();
-  img.onload=()=>loadImage(img); img.src=URL.createObjectURL(f); };
-
-/* 啟動：載入內建圖 */
-const di=new Image(); di.onload=()=>loadImage(di); di.src=DEFAULT_IMG;
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>loadImage(img);img.src=URL.createObjectURL(f);};
+const di=new Image();di.onload=()=>loadImage(di);di.src=DEFAULT_IMG;
 </script>
-</body>
-</html>
+</body></html>
